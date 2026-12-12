@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="th" data-theme="dark" data-motion="full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0B0F" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="iVualt" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <title>iVualt · Liquid Glass Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <!-- Off-screen SVG defs (not display:none so Safari renders gradients inside <use>) -->
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#80caef" />
+          <stop offset="18%" stop-color="#ffffff" />
+          <stop offset="38%" stop-color="#2884e6" />
+          <stop offset="56%" stop-color="#a8c9ff" />
+          <stop offset="76%" stop-color="#c97121" />
+          <stop offset="100%" stop-color="#e2c774" />
+        </linearGradient>
+        <linearGradient id="pane" x1="0%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#d9f4ff" stop-opacity="0.38" />
+          <stop offset="22%" stop-color="#2884e6" stop-opacity="0.16" />
+          <stop offset="52%" stop-color="#0b1a36" stop-opacity="0.06" />
+          <stop offset="82%" stop-color="#c97121" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.46" />
+        </linearGradient>
+        <symbol id="fracture" viewBox="0 0 300 300">
+          <path fill="url(#pane)" d="M0 0H300V300H0Z" />
+          <g stroke="url(#rim)" stroke-width="1.15" stroke-linejoin="round" stroke-opacity="0.88">
+            <path fill="#b9efff24" d="M0 0L92 77 125 158 50 111Z" />
+            <path fill="#d5eeff14" d="M92 77L142 50 227 0 169 93 125 158Z" />
+            <path fill="#2884e626" d="M0 230L82 173 125 158 61 225 0 300Z" />
+            <path fill="#97caff16" d="M125 158L196 148 300 41 223 88Z" />
+            <path fill="#14356834" d="M125 158L183 221 269 244 196 148Z" />
+            <path fill="#e2c77428" d="M300 300L269 244 300 173 286 244Z" />
+            <path fill="#80caef22" d="M125 158L131 238 178 300 183 221Z" />
+            <path fill="#c9712122" d="M125 158L72 254 29 300 61 225Z" />
+            <path
+              fill="none"
+              d="M0 74L42 96 50 111 31 138 0 142M92 77L66 39 55 0M142 50L138 24 155 0M196 148L220 161 256 138 300 143M269 244L300 229M131 238L92 260 88 300M82 173L58 171 31 138M183 221L196 267 249 300M169 93L191 97 223 88 265 0"
+            />
+          </g>
+          <path fill="none" stroke="url(#rim)" stroke-width="5" d="M2.5 2.5H297.5V297.5H2.5Z" />
+          <path fill="none" stroke="white" stroke-opacity="0.7" stroke-width="1.2" d="M9 9H291V291H9Z" />
+          <path
+            fill="#ffffff55"
+            d="M0 0L92 77 109 114 89 79ZM125 158L209 96 172 122ZM125 158L65 223 0 300 61 220Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Layer 0: Live Ambient Prismatic Mesh & Real-Time Fluid Caustic Canvas -->
+    <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <!-- Vault Lock Screen -->
+    <section id="locked" class="scene-active">
+      <svg class="broken" viewBox="0 0 300 300" aria-hidden="true"><use href="#fracture" /></svg>
+      <header class="lock-header">
+        <div class="brand">
+          <img src="./icon.svg" alt="" />
+          <strong class="chrome-text">iVualt</strong>
+        </div>
+        <div class="header-pills">
+          <button type="button" class="glass-pill" data-action="cycleMotion" id="lockMotionBtn" aria-label="สลับระดับ 3D Motion"></button>
+          <button type="button" class="glass-pill icon-only" data-action="theme" aria-label="สลับธีม"></button>
+        </div>
+      </header>
+
+      <div class="gate">
+        <div class="art">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="stage" id="stage" aria-label="ลากเพื่อหมุนลูกบาศก์แก้ว 3 มิติ">
+            <div id="cube">
+              <div class="cube-core" aria-hidden="true">
+                <span class="core-layer core-cyan">iVualt</span>
+                <span class="core-layer core-amber">iVualt</span>
+                <span class="core-layer core-main">iVualt</span>
+                <span class="core-layer core-front">iVualt</span>
+              </div>
+            </div>
+          </div>
+          <div class="reflection"></div>
+          <div class="drag-hint glass-pill">
+            <svg viewBox="0 0 24 24"><path d="M8 8C-2 9 0 17 12 17S26 9 16 8M5 4L9 8 5 12" /></svg>
+            ลากหมุนลูกบาศก์ 360°
+          </div>
+        </div>
+
+        <div class="panel glass-l2 liquid-surface">
+          <span class="badge" id="lockIcon"></span>
+          <h1>ปลดล็อกคลังส่วนตัว</h1>
+          <div id="prompt">กรอก PIN 6 หลักเพื่อเข้าใช้งาน</div>
+          <form id="unlock" autocomplete="off">
+            <div id="dots" aria-label="จำนวนหลัก PIN"></div>
+            <div id="keys"></div>
+            <div id="letters" hidden>
+              <input
+                aria-label="รหัสหลัก"
+                id="password"
+                type="password"
+                placeholder="กรอกรหัสผ่านหลัก..."
+                autocomplete="off"
+                maxlength="1024"
+              />
+              <button type="submit" class="primary">ปลดล็อกคลัง</button>
+            </div>
+          </form>
+          <button type="button" class="glass-btn wide" data-action="biometric" id="quick" hidden>ปลดล็อกด้วย Face ID / Passkey</button>
+          <button type="button" data-action="mode" class="link" id="switchMode">ใช้รหัสผ่านตัวอักษร</button>
+          <div id="hintWrap">
+            <button type="button" id="hint" data-action="fillDefault" hidden>
+              รหัสเริ่มต้น: <b>789837</b> · แตะเพื่อกรอกอัตโนมัติ
+            </button>
+          </div>
+          <div id="warning" role="alert"></div>
+        </div>
+      </div>
+
+      <footer class="lock-footer">
+        <span id="secure" class="glass-pill"></span>
+        <span id="connection" class="glass-pill">จัดเก็บเข้ารหัสในเครื่อง</span>
+      </footer>
+    </section>
+
+    <!-- Main iPadOS 3-Column Liquid Glass Workspace -->
+    <main id="vault" hidden>
+      <aside id="side" class="glass-l1 liquid-surface"></aside>
+
+      <section class="items glass-l2 liquid-surface">
+        <div class="items-top">
+          <div class="row">
+            <button type="button" class="compact glass-icon-btn" data-action="menu" aria-label="เมนู"></button>
+            <h2 id="heading">ทุกรายการ</h2>
+            <button type="button" data-action="lock" class="primary icon-only" aria-label="ล็อกคลังทันที"></button>
+          </div>
+          <div id="initialBanner" class="initial-banner" hidden>
+            <span>กำลังใช้ PIN เริ่มต้น <b>789837</b></span>
+            <button type="button" data-action="master" class="banner-btn">เปลี่ยนรหัส</button>
+          </div>
+          <div class="search glass-input-wrap">
+            <span id="magnifier"></span>
+            <input type="search" id="search" aria-label="ค้นหา" placeholder="ค้นหาชื่อ, บัญชี, แท็ก... (⌘K)" autocomplete="off" />
+            <button type="button" id="clearSearch" data-action="clearSearch" aria-label="ล้างคำค้นหา" hidden></button>
+            <button type="button" data-action="filter" aria-label="ตัวกรองและการเรียงลำดับ"></button>
+          </div>
+          <div id="quickChips" class="quick-chips"></div>
+          <div id="chips" class="active-chips"></div>
+        </div>
+
+        <div id="list" class="scroll-list"></div>
+
+        <div class="items-bottom">
+          <button type="button" class="primary wide" data-action="new">＋ เพิ่มรายการใหม่</button>
+        </div>
+      </section>
+
+      <article id="detail" class="glass-l2 liquid-surface"></article>
+      <button type="button" aria-label="ปิดเมนู" id="shade" data-action="menu"></button>
+    </main>
+
+    <!-- Modals & Viewers (Animated Open / Morph / Close) -->
+    <dialog id="sheet" class="glass-l3 liquid-surface"></dialog>
+    <dialog id="viewer" class="glass-l3 liquid-surface"></dialog>
+    <dialog id="confirmDialog" class="glass-l3 liquid-surface confirm-dialog"></dialog>
+
+    <!-- Floating Liquid Glass Toast (supports Undo button) -->
+    <div id="toast" role="status" hidden></div>
+
+    <!-- App Switcher Privacy Shield -->
+    <div id="shield" hidden>
+      <svg class="broken" viewBox="0 0 300 300" aria-hidden="true"><use href="#fracture" /></svg>
+      <div class="shield-card glass-l2">
+        <img src="./icon.svg" alt="" />
+        <strong class="chrome-text">iVualt</strong>
+        <p>กำลังปกป้องข้อมูลบนหน้าจอ · แตะเพื่อกลับเข้าใช้งาน</p>
+      </div>
+    </div>
+
+    <!-- Print-Only Emergency Recovery Kit -->
+    <section id="kit">
+      <h1>iVualt • Emergency Recovery Kit</h1>
+      <p>เอกสารชุดข้อมูลกู้คืนฉุกเฉิน · กรุณาจัดเก็บในที่ปลอดภัยแยกจากไฟล์สำรองดิจิทัล</p>
+      <p id="kitInfo"></p>
+      <p>
+        วิธีกู้คืน: เปิด iVualt บนอุปกรณ์ที่ไว้ใจได้ ไปที่ <b>ตั้งค่า → นำเข้าข้อมูล</b> เลือกไฟล์ <code>.ivualt.json</code>
+        แล้วกรอกรหัสหลักที่ใช้ในวันที่ส่งออกไฟล์ จากนั้นตรวจสอบความถูกต้องก่อนเลือกผสานหรือแทนที่ทั้งหมด
+      </p>
+      <h3>1. ตำแหน่งจัดเก็บไฟล์สำรอง (.ivualt.json)</h3>
+      <hr />
+      <h3>2. รหัสหลักของไฟล์สำรอง (เขียนด้วยลายมือเท่านั้น)</h3>
+      <hr />
+      <h3>3. ข้อมูลติดต่อฉุกเฉิน / ผู้รับมอบหมาย</h3>
+      <hr />
+      <p>หมายเหตุ: ข้อมูลทั้งหมดถูกเข้ารหัสแบบ AES-256-GCM ในเครื่อง หากไม่มีรหัสหลักและไฟล์สำรองจะไม่สามารถกู้คืนได้</p>
+    </section>
+  </body>
+</html>
